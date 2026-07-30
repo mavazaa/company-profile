@@ -34,21 +34,56 @@ const requestPromise = (url) => {
 };
 
 // ! pemanggilan
-requestPromise("kayboc.com")
-  .then((res) => {
-    console.log("page 1");
-    console.log(res);
-    return requestPromise("kayboc.id");
-  })
-  .then((res) => {
-    console.log("page 2");
-    console.log(res);
-    return requestPromise("kayboc.site");
-  })
-  .then((res) => {
-    console.log("page 3");
-    console.log(res);
-  })
-  .catch((err) => {
-    console.log(err);
+// requestPromise("kayboc.com")
+//   .then((res) => {
+//     console.log("page 1");
+//     console.log(res);
+//     return requestPromise("kayboc.id");
+//   })
+//   .then((res) => {
+//     console.log("page 2");
+//     console.log(res);
+//     return requestPromise("kayboc.site");
+//   })
+//   .then((res) => {
+//     console.log("page 3");
+//     console.log(res);
+//   })
+//   .catch((err) => {
+//     console.log(err);
+//   });
+
+// ! promise again with async
+
+// ! Rainbow Color
+const delayColor = (color, delay) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      document.body.style.backgroundColor = color;
+      resolve();
+    }, delay);
   });
+};
+
+const changeColor = async () => {
+  await delayColor("red", 1000);
+  await delayColor("blue", 1000);
+  await delayColor("purple", 1000);
+  await delayColor("green", 1000);
+  await delayColor("cyan", 1000);
+  return "kelar bos";
+};
+
+// changeColor().then((res) => alert(res) + console.log(res));
+
+const requestHandler = async () => {
+  // ? ambil function dari requestPromise()
+  try {
+    const res = await requestPromise("kayboc.com");
+    console.log(res);
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+requestHandler();
